@@ -5,17 +5,17 @@ import type {
 } from 'node:child_process'
 import type { Writable } from 'node:stream'
 
-export type DupshCommand = string | readonly string[]
+export type DupshCommand = string|readonly string[]
 
 export interface DupshOptions {
-    spawn?: SpawnOptionsWithoutStdio
-    stderr?: Writable
+    spawn?:SpawnOptionsWithoutStdio
+    stderr?:Writable
 }
 
 export interface DupshResult {
-    left: ChildProcessWithoutNullStreams
-    right: ChildProcessWithoutNullStreams
-    completion: Promise<number>
+    left:ChildProcessWithoutNullStreams
+    right:ChildProcessWithoutNullStreams
+    completion:Promise<number>
 }
 
 function normalizeCommand (
@@ -91,6 +91,13 @@ function waitForExit (
     })
 }
 
+/**
+ * Duplex shell commands.
+ * @param leftCommand Command name
+ * @param rightCommand Command name
+ * @param {DupshOptions} [options] Spawn options and a writable for stderr
+ * @returns {DupshResult}
+ */
 export function dupsh (
     leftCommand:DupshCommand,
     rightCommand:DupshCommand,
@@ -121,7 +128,7 @@ export function dupsh (
     }
 }
 
-export async function runDupsh (
+export async function exec (
     leftCommand:DupshCommand,
     rightCommand:DupshCommand,
     options:DupshOptions = {}

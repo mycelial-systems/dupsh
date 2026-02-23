@@ -3,9 +3,9 @@ import { PassThrough } from 'node:stream'
 import { once } from 'node:events'
 import { resolve } from 'node:path'
 import { test } from '@substrate-system/tapzero'
-import { runDupsh } from '../src/index.js'
+import { exec } from '../src/index.js'
 
-test('runDupsh pipes stdout of each process into the other stdin', async t => {
+test('exec pipes stdout of each process into the other stdin', async t => {
     const leftProgram = [
         process.execPath,
         '-e',
@@ -39,7 +39,7 @@ test('runDupsh pipes stdout of each process into the other stdin', async t => {
         collectedStderr += chunk
     })
 
-    const code = await runDupsh(leftProgram, rightProgram, { stderr })
+    const code = await exec(leftProgram, rightProgram, { stderr })
     stderr.end()
     await once(stderr, 'finish')
 
@@ -54,7 +54,7 @@ test('runDupsh pipes stdout of each process into the other stdin', async t => {
     )
 })
 
-test('runDupsh returns the first non-zero exit code', async t => {
+test('exec returns the first non-zero exit code', async t => {
     const leftProgram = [process.execPath, '-e', 'process.exit(7)']
     const rightProgram = [
         process.execPath,
@@ -65,7 +65,7 @@ test('runDupsh returns the first non-zero exit code', async t => {
         ].join(';')
     ]
 
-    const code = await runDupsh(leftProgram, rightProgram)
+    const code = await exec(leftProgram, rightProgram)
     t.equal(code, 7, 'non-zero exit code is returned')
 })
 

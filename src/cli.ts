@@ -1,5 +1,5 @@
 import { parseArgs } from 'node:util'
-import { runDupsh } from './index.js'
+import { exec } from './index.js'
 import { USAGE } from './usage.js'
 
 export async function main (argv:string[]):Promise<number> {
@@ -25,7 +25,7 @@ export async function main (argv:string[]):Promise<number> {
         return 1
     }
 
-    return runDupsh(parsed.positionals[0], parsed.positionals[1], {
+    return exec(parsed.positionals[0], parsed.positionals[1], {
         stderr: process.stderr
     })
 }
