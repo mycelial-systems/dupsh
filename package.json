@@ -1,6 +1,6 @@
 {
   "name": "@substrate-system/dupsh",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "description": "Duplex stream for shell commands",
   "type": "module",
   "main": "dist/index.js",
