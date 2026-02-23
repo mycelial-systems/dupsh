@@ -1,36 +1,87 @@
-# template ts browser
+# dupsh
 
-A template for typescript *dependency* modules that run in a browser environment.
-Uses `tape-run` for tests in a browser. See [template-ts](https://github.com/nichoth/template-ts) for the same thing but targeting Node.
+pipe together two shell commands full duplex
 
-## use
-1. Use the template button in github. Or clone this then
-`rm -rf .git && git init`. Then `npm i && npm init`.
+Given two shell commands `a` and `b`, pipe the output of `a` to the input of `b`
+and the output of `b` to the input of `a`:
 
-2. Edit the source code in `src/index.ts`.
+```sh
+a.stdout.pipe(b.stdin);
+b.stdout.pipe(a.stdin);
+```
 
-3. Delete either `.github/workflows/gh-pages-docs.yml` or `.github/workflows/gh-pages.yml`, depending on whether you want to deploy an example or docs to github pages.
+This is a TypeScript version of the classic
+[dupsh](https://www.npmjs.com/package/dupsh) module.
 
-4. __Edit things__
-    * Use `./README.example.md` as a starter for docs:
-    ```sh
-    cp ./README.example.md ./README.md
-    ```
-    * edit the [build-example](https://github.com/nichoth/template-web-component/blob/c580636f1c912fe2633f7c2478f28b11729c9b80/package.json#L20) command in `package.json` so that it has the right
-    namespace for github pages
+<details><summary><h2>Contents</h2></summary>
+<!-- toc -->
+</details>
 
-## featuring
+## Install
 
-* compile the source to both ESM and CJS format, and put compiled files in `dist`.
-* ignore `dist` and `*.js` in git, but don't ignore them in npm. That way we
-  don't commit any compiled code to git, but it is available to consumers.
-* use npm's `prepublishOnly` hook to compile the code before publishing to npm.
-* use [exports](./package.json#L41) field in `package.json` to make sure the right format is used
-  by consumers.
-* `preversion` npm hook -- lint
-* `postversion` npm hook -- `git push --follow-tags && npm publish`
-* eslint -- `npm run lint`
-* tests run in a browser environment via `tape-run` -- see [`npm test`](./package.json#L12).
-  Includes `tap` testing tools -- [tapzero](https://github.com/bicycle-codes/tapzero)
-  and [tap-spec](https://www.npmjs.com/package/tap-spec)
-* CI via github actions
+```sh
+npm i -S @substrate-system/dupsh
+```
+
+## CLI
+
+```sh
+dupsh "CMD1" "CMD2"
+```
+
+### Use
+
+```txt
+usage: dupsh {OPTIONS} CMD1 CMD2
+
+  Spawn CMD1 and CMD2, piping the stdout of CMD1 to the stdin of CMD2,
+  and the stdout of CMD2 to the stdin of CMD1.
+
+  stderr from both processes is forwarded to the dupsh stderr.
+
+OPTIONS are:
+
+  -h --help  Show this message.
+```
+
+## Library API
+
+```ts
+import { dupsh, runDupsh } from 'dupsh'
+```
+
+```ts
+type DupshCommand = string | readonly string[]
+
+interface DupshOptions {
+  spawn?: SpawnOptionsWithoutStdio
+  stderr?: Writable
+}
+
+interface DupshResult {
+  left: ChildProcessWithoutNullStreams
+  right: ChildProcessWithoutNullStreams
+  completion: Promise<number>
+}
+```
+
+- `dupsh(leftCommand, rightCommand, options)` starts both commands and returns
+  process handles plus a `completion` promise.
+- `runDupsh(leftCommand, rightCommand, options)` is a convenience wrapper that
+  resolves to the final exit code.
+- String commands run via shell (`shell: true`) to preserve CLI-style command
+  usage.
+- Array commands run directly without a shell (`[file, ...args]`).
+
+## Programmatic example
+
+```ts
+import { runDupsh } from 'dupsh'
+
+const code = await runDupsh(
+  [process.execPath, '-e', "process.stdout.write('A\\n')"],
+  [process.execPath, '-e', "process.stdout.write('B\\n')"]
+)
+
+process.exitCode = code
+```

@@ -3,10 +3,10 @@
     "listFiles": true,
     "module": "ES2022",
     "target": "ES2022",
-    "moduleResolution": "Bundler",
+    "moduleResolution": "Node",
     "esModuleInterop": false,
-    "lib": ["ES2022", "DOM", "WebWorker"],
-    "types": ["vite/client"],
+    "lib": ["ES2022"],
+    "types": ["node"],
     "allowJs": false,
     "skipLibCheck": true,
     "outDir": "dist",
@@ -24,7 +24,6 @@
     "declarationMap": true
   },
   "include": [
-    "example",
     "src/**/*",
     "test",
     "lib.es5.d.ts"
