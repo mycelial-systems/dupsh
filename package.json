@@ -1,14 +1,13 @@
 {
   "name": "@substrate-system/dupsh",
-  "type": "module",
   "version": "0.0.0",
+  "description": "Duplex stream for shell commands",
+  "type": "module",
   "main": "dist/index.js",
+  "types": "./dist/index.d.ts",
   "bin": {
-    "dupsh": "./dist/bin.js"
+    "dupsh": "dist/bin.js"
   },
-  "files": [
-    "./dist/*"
-  ],
   "exports": {
     ".": {
       "import": "./dist/index.js",
@@ -42,7 +41,6 @@
     "postversion": "git push --follow-tags && npm publish",
     "prepublishOnly": "npm run build"
   },
-  "dependencies": {},
   "devDependencies": {
     "@preact/preset-vite": "^2.10.2",
     "@substrate-system/debug": "^0.9.24",
@@ -62,6 +60,26 @@
     "typedoc": "^0.28.9",
     "typescript": "^5.9.2"
   },
-  "author": "nichoth <nichoth@nichoth.com> (https://nichoth.com)",
-  "license": "SEE LICENSE IN LICENSE"
+  "directories": {
+    "example": "example",
+    "test": "test"
+  },
+  "files": [
+    "./dist/*"
+  ],
+  "keywords": [
+    "dupsh",
+    "shell",
+    "duplex"
+  ],
+  "homepage": "https://github.com/substrate-system/dupsh",
+  "bugs": {
+    "url": "https://github.com/substrate-system/dupsh/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/substrate-system/dupsh.git"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "nichoth <nichoth@nichoth.com> (https://nichoth.com)"
 }
